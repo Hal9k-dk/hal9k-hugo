@@ -54,7 +54,9 @@ image: /images/mit-projekt.jpg
 Skriv artiklen her.
 ```
 
-Place new images in `static/images/`, or use Hugo page bundles. Change `hugo.toml` for navigation/site settings. The home page shows all articles chronologically; `/artikler/` provides local client-side search. FAQ toggles use native `<details>`, YouTube embeds use youtube-nocookie.com, and galleries need no WordPress JavaScript. The original battery-life calculator has been reimplemented in `static/js/site.js`.
+Place new images in `static/images/`, or use Hugo page bundles. For media in an LFS-tracked directory, use a local checkout with Git LFS installed, not GitHub’s web upload. After `git add`, run `git lfs status` to check that the staged media is listed as LFS before committing. If a file was already committed directly to Git, run `git add --renormalize -- path/to/file` from the repository root with Git LFS initialized, then review and commit the pointer conversion. This fixes the current version without rewriting older commits.
+
+Change `hugo.toml` for navigation/site settings. The home page shows all articles chronologically; `/artikler/` provides local client-side search. FAQ toggles use native `<details>`, YouTube embeds use youtube-nocookie.com, and galleries need no WordPress JavaScript. The original battery-life calculator has been reimplemented in `static/js/site.js`.
 
 `check_site.py` verifies the duplicate URL redirect. It checks every built local link/media reference and all original public page URLs.
 
@@ -89,7 +91,7 @@ The server must arrange for this command to run in the correct persistent checko
 
 ### Git LFS
 
-Media under `static/wp-content/uploads/`, `static/media/`, and `static/images/` is tracked with **Git LFS**, including existing history. Git stores small pointers; LFS stores roughly 850 MB of actual media. New files in these directories automatically use LFS via `.gitattributes`. Keep CSS, JavaScript, and content in ordinary Git. The persistent server checkout retains `.git/lfs/objects` so LFS can reuse downloaded objects. Once media has been downloaded, builds work offline and the published site serves normal files. GitHub LFS storage/download quotas apply to developer and server downloads.
+Media under `static/wp-content/uploads/`, `static/media/`, and `static/images/` is tracked with **Git LFS**. Older commits may still contain media stored directly in Git. Git stores small pointers; LFS stores roughly 850 MB of actual media. New files in these directories automatically use LFS via `.gitattributes`. Keep CSS, JavaScript, and content in ordinary Git. The persistent server checkout retains `.git/lfs/objects` so LFS can reuse downloaded objects. Once media has been downloaded, builds work offline and the published site serves normal files. GitHub LFS storage/download quotas apply to developer and server downloads.
 
 History was rewritten for the LFS migration; existing checkouts should be re-cloned after the rewritten branch is pushed. A normal push uploads new LFS objects through the installed pre-push hook.
 
