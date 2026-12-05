@@ -1,0 +1,118 @@
+[skipToContent]
+other = 'Skip to content'
+[mainMenu]
+other = 'Main menu'
+[langSwitch]
+other = 'Dansk'
+[langSwitchTitle]
+other = 'Switch to Danish'
+[homeAria]
+other = 'Hal9k home'
+[footerHistory]
+other = 'History'
+[footerBoard]
+other = 'The board'
+[footerBylaws]
+other = 'Bylaws'
+[footerSponsors]
+other = 'Sponsors'
+[footerFaq]
+other = 'Frequently asked questions'
+[footerContact]
+other = 'Contact'
+[footerPrivacy]
+other = 'Privacy'
+[darkTheme]
+other = 'Dark theme'
+[switchToDarkTheme]
+other = 'Switch to dark theme'
+[switchToLightTheme]
+other = 'Switch to light theme'
+[allArticles]
+other = 'All articles'
+[allPages]
+other = 'All pages'
+[readMore]
+other = 'Read more →'
+[newer]
+other = '← Newer'
+[older]
+other = 'Older →'
+[pageXofY]
+other = 'Page {{ .PageNumber }} of {{ .TotalPages }}'
+[pageNumbering]
+other = 'Page numbering'
+[commentsFromOldSite]
+other = 'Comments from the previous website'
+[moreArticles]
+other = 'More articles'
+[notFoundTitle]
+other = '404 · NOT FOUND'
+[notFoundText]
+other = 'There is nothing here.'
+[notFoundBody1]
+other = 'The page may have moved. Find what you are looking for in'
+[notFoundBody2]
+other = ' or the overview of '
+[notFoundArticles]
+other = 'the article archive'
+[notFoundPages]
+other = 'all pages'
+[notFoundHome]
+other = 'Back to the front page'
+[searchLabel]
+other = 'Search the articles'
+[searchPlaceholder]
+other = 'Search for a project, topic or idea…'
+[heroEyebrow]
+other = 'A PLACE FOR CURIOUS PEOPLE'
+[heroHeading1]
+other = 'Build something.'
+[heroHeading2]
+other = 'Learn something.'
+[heroHeading3]
+other = 'Do it together.'
+[heroIntro]
+other = "HAL9K is Aalborg's hackerspace — a workshop and a community for everyone who loves to create with technology. Electronics, software, mechanics and good ideas under one roof."
+[heroCtaVisit]
+other = 'Visit us on a Thursday'
+[heroCtaAbout]
+other = 'What is Hal9k?'
+[terminalOpenSpace]
+other = 'open_space'
+[terminalWelcome]
+other = 'everyone is welcome'
+[terminalOpenHours]
+other = 'Thursdays from <strong>19.00</strong>'
+[terminalAddress]
+other = 'Sofiendalsvej 80 · Aalborg SV'
+[projectsEyebrow]
+other = 'FROM THE WORKSHOP'
+[projectsHeading]
+other = 'Projects & stories'
+[allArticlesLink]
+other = 'All articles →'
+[archiveEyebrow]
+other = 'HAL9K · ARCHIVE'
+[footerAboutHeading]
+other = 'About Hal9k'
+[footerAboutText]
+other = 'HAL9K is an association for everyone who likes to build, tinker and experiment with technology. Open every Thursday from 19.00.'
+[footerForeningenHeading]
+other = 'The association'
+[footerFindHeading]
+other = 'Getting around'
+[footerAddressLabel]
+other = 'Address'
+[footerOpenHours]
+other = 'Open Thursdays from 19.00 →'
+[footerCvr]
+other = 'CVR: 33444524'
+[searchOneResult]
+other = '1 article found'
+[searchNPlural]
+other = 'articles found'
+[searchShowingFirstPrefix]
+other = 'showing the first'
+[searchError]
+other = 'The search could not be loaded. Try again.'

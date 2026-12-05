@@ -1,6 +1,6 @@
 baseURL = 'https://hal9k.dk/'
-locale = 'da-DK'
 defaultContentLanguage = 'da'
+defaultContentLanguageInSubdir = false
 title = 'Hal9k'
 timeZone = 'Europe/Copenhagen'
 enableRobotsTXT = true
@@ -42,26 +42,58 @@ summaryLength = 35
   home = ['HTML', 'RSS', 'JSON', 'WordPressIDs']
 
 [params]
-  description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
   logo = '/images/hal9k-logo.svg'
 
-[[menus.main]]
+[languages]
+[languages.da]
+  languageCode = 'da-DK'
+  languageName = 'Dansk'
+  weight = 1
+  [languages.da.params]
+    description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
+[[languages.da.menus.main]]
   name = 'Kig forbi'
   url = '/find-os/'
   weight = 20
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Om Hal9k'
   url = '/hal9k/'
   weight = 30
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Wiki ↗'
   url = 'https://wiki.hal9k.dk/'
   weight = 40
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'T-shirts'
   url = '/t-shirts/'
   weight = 45
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Bliv medlem'
+  url = '/bliv-medlem/'
+  weight = 50
+[languages.en]
+  languageCode = 'en-US'
+  languageName = 'English'
+  weight = 2
+  [languages.en.params]
+    description = 'Hackerspace in Aalborg, Denmark. A community for the creative use of technology, electronics, mechanics and software.'
+[[languages.en.menus.main]]
+  name = 'Visit us'
+  url = '/find-os/'
+  weight = 20
+[[languages.en.menus.main]]
+  name = 'About Hal9k'
+  url = '/hal9k/'
+  weight = 30
+[[languages.en.menus.main]]
+  name = 'Wiki ↗'
+  url = 'https://wiki.hal9k.dk/'
+  weight = 40
+[[languages.en.menus.main]]
+  name = 'T-shirts'
+  url = '/t-shirts/'
+  weight = 45
+[[languages.en.menus.main]]
+  name = 'Become a member'
   url = '/bliv-medlem/'
   weight = 50

@@ -1,4 +1,8 @@
 'use strict';
+// UI strings come from the site-i18n meta tag (set per language in baseof.html).
+// Danish is the fallback so cached pages without the meta keep working.
+const I18N = (() => { try { const m = document.querySelector('meta[name="site-i18n"]'); return m ? JSON.parse(m.content) : {}; } catch (_) { return {}; } })();
+const msg = (da, key) => I18N[key] || da;
 let indexPromise;
 // A failed load is forgotten so the next search can retry it. The lowercased
 // search text (title, author names and slugs, body) is built once here rather
@@ -52,9 +56,9 @@ if (search) {
         const matches = index.articles.filter(a => words.every(w => a.haystack.includes(w)));
         // Cap the list so a short query doesn't push the article cards far down the page.
         const shown = matches.slice(0, 20);
-        status.textContent = (matches.length === 1 ? '1 artikel fundet' : matches.length + ' artikler fundet') + (matches.length > shown.length ? ` – viser de første ${shown.length}` : '');
+        status.textContent = (matches.length === 1 ? msg('1 artikel fundet', 'searchOneResult') : matches.length + ' ' + msg('artikler fundet', 'searchNPlural')) + (matches.length > shown.length ? ' – ' + msg(`viser de første ${shown.length}`, 'searchShowingFirstPrefix') : '');
         shown.forEach(a => { const li = document.createElement('li'); const link = document.createElement('a'); link.href = a.url; link.textContent = a.title; li.append(link); results.append(li); });
-      } catch (_) { status.textContent = 'Søgning kunne ikke indlæses. Prøv igen.'; }
+      } catch (_) { status.textContent = msg('Søgning kunne ikke indlæses. Prøv igen.', 'searchError'); }
     }, 180);
   });
 }
