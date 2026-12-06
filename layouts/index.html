@@ -15,7 +15,9 @@
 &gt; {{ i18n "terminalWelcome" }}<span class="cursor">_</span></code></pre><p>{{ i18n "terminalOpenHours" | safeHTML }}<br>{{ i18n "terminalAddress" }}</p></aside></section>
 <section class="article-section"><div class="section-heading"><div><p class="eyebrow">{{ i18n "projectsEyebrow" }}</p><h2>{{ i18n "projectsHeading" }}</h2></div><a href="{{ "artikler/" | relLangURL }}">{{ i18n "allArticlesLink" }}</a></div>
 {{ if eq site.Language.Lang "da" }}{{ partial "search.html" . }}{{ end }}
-{{ $pages := where site.RegularPages "Type" "posts" }}
+{{/* Posts exist only in Danish; both front pages paginate the da site's posts. site.Sites is weight-ordered, so index 0 is da. */}}
+{{ $da := index site.Sites 0 }}
+{{ $pages := where $da.RegularPages "Type" "posts" }}
 {{ $paginator := .Paginate $pages.ByDate.Reverse }}
 <div class="cards">{{ range $paginator.Pages }}{{ partial "card.html" . }}{{ end }}</div>
 {{ partial "pagination.html" . }}
