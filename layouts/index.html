@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ if eq site.Language.Lang "da" }}
-{{/* Auto-serve: non-Danish browsers go to /en/ once per session. Visiting /en/ sets the flag too, so choosing Dansk from the switch is not undone. */}}
-<script>try{if(!sessionStorage.getItem('hal9k-lang')&&!/^da\b/.test(navigator.language||'')){sessionStorage.setItem('hal9k-lang','en');location.replace('/en/')}}catch(e){}</script>
+{{/* Auto-serve: non-Danish browsers go to /en/ once per session. Flag 'en' (set by visiting /en/ or the front page) keeps redirecting so the front page matches the overlay used on every other Danish page; an explicit Dansk choice sets 'da' and stops it. */}}
+<script>try{const f=sessionStorage.getItem('hal9k-lang');if(f==='en'||(!f&&!/^da\b/.test(navigator.language||''))){sessionStorage.setItem('hal9k-lang','en');location.replace('/en/')}}catch(e){}</script>
 {{ else }}
 <script>try{sessionStorage.setItem('hal9k-lang','en')}catch(e){}</script>
 {{ end }}

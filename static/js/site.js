@@ -56,7 +56,8 @@ if (search) {
         const matches = index.articles.filter(a => words.every(w => a.haystack.includes(w)));
         // Cap the list so a short query doesn't push the article cards far down the page.
         const shown = matches.slice(0, 20);
-        status.textContent = (matches.length === 1 ? msg('1 artikel fundet', 'searchOneResult') : matches.length + ' ' + msg('artikler fundet', 'searchNPlural')) + (matches.length > shown.length ? ' – ' + msg(`viser de første ${shown.length}`, 'searchShowingFirstPrefix') : '');
+        // The prefix comes from the i18n meta without the count — append it here.
+        status.textContent = (matches.length === 1 ? msg('1 artikel fundet', 'searchOneResult') : matches.length + ' ' + msg('artikler fundet', 'searchNPlural')) + (matches.length > shown.length ? ' – ' + msg('viser de første', 'searchShowingFirstPrefix') + ' ' + shown.length : '');
         shown.forEach(a => { const li = document.createElement('li'); const link = document.createElement('a'); link.href = a.url; link.textContent = a.title; li.append(link); results.append(li); });
       } catch (_) { status.textContent = msg('Søgning kunne ikke indlæses. Prøv igen.', 'searchError'); }
     }, 180);
