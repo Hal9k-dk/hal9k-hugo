@@ -80,6 +80,11 @@ other = 'Kig forbi en torsdag'
 other = 'Hvad er Hal9k?'
 [terminalOpenSpace]
 other = 'open_space'
+[terminalTopics]
+other = '''  ELEKTRONIK
+  SOFTWARE
+  MEKANIK
+  GODE IDÉER'''
 [terminalWelcome]
 other = 'alle er velkomne'
 [terminalOpenHours]

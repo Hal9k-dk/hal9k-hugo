@@ -80,6 +80,11 @@ other = 'Visit us on a Thursday'
 other = 'What is Hal9k?'
 [terminalOpenSpace]
 other = 'open_space'
+[terminalTopics]
+other = '''  ELECTRONICS
+  SOFTWARE
+  MECHANICS
+  GOOD IDEAS'''
 [terminalWelcome]
 other = 'everyone is welcome'
 [terminalOpenHours]

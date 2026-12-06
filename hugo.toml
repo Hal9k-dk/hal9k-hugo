@@ -79,11 +79,11 @@ summaryLength = 35
     description = 'Hackerspace in Aalborg, Denmark. A community for the creative use of technology, electronics, mechanics and software.'
 [[languages.en.menus.main]]
   name = 'Visit us'
-  url = '/find-os/'
+  url = '/en/find-os/'
   weight = 20
 [[languages.en.menus.main]]
   name = 'About Hal9k'
-  url = '/hal9k/'
+  url = '/en/hal9k/'
   weight = 30
 [[languages.en.menus.main]]
   name = 'Wiki ↗'
@@ -91,9 +91,9 @@ summaryLength = 35
   weight = 40
 [[languages.en.menus.main]]
   name = 'T-shirts'
-  url = '/t-shirts/'
+  url = '/en/t-shirts/'
   weight = 45
 [[languages.en.menus.main]]
   name = 'Become a member'
-  url = '/bliv-medlem/'
+  url = '/en/bliv-medlem/'
   weight = 50
