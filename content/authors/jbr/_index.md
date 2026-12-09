@@ -1,1 +1,1 @@
-{"title": "jbr", "url": "/author/jbr/"}
+{"title": "jbr"}

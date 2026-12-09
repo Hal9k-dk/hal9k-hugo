@@ -1,1 +1,1 @@
-{"title": "Extern", "url": "/category/extern/"}
+{"title": "Extern"}

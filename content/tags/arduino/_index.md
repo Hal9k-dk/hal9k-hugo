@@ -1,1 +1,1 @@
-{"title": "Arduino", "url": "/tag/arduino/"}
+{"title": "Arduino"}

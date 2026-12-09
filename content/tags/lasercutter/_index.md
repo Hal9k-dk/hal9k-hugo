@@ -1,1 +1,1 @@
-{"title": "Lasercutter", "url": "/tag/lasercutter/"}
+{"title": "Lasercutter"}

@@ -1,1 +1,1 @@
-{"title": "postkasse", "url": "/tag/postkasse/"}
+{"title": "postkasse"}

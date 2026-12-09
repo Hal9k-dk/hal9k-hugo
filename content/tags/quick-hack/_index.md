@@ -1,1 +1,1 @@
-{"title": "quick-hack", "url": "/tag/quick-hack/"}
+{"title": "quick-hack"}

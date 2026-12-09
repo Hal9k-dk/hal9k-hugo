@@ -1,1 +1,1 @@
-{{- site.Data.wordpress_urls | jsonify -}}
+{{- hugo.Data.wordpress_urls | jsonify -}}

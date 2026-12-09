@@ -1,1 +1,1 @@
-{"title": "Planets", "url": "/tag/planets/"}
+{"title": "Planets"}

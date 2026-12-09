@@ -2,6 +2,7 @@ baseURL = 'https://hal9k.dk/'
 defaultContentLanguage = 'da'
 defaultContentLanguageInSubdir = true
 disableDefaultSiteRedirect = true
+disableKinds = ['sitemap']
 title = 'Hal9k'
 timeZone = 'Europe/Copenhagen'
 enableRobotsTXT = true
@@ -23,23 +24,71 @@ summaryLength = 35
   tag = 'tags'
   author = 'authors'
 
-[permalinks.taxonomy]
-  categories = '/category/'
-  tags = '/tag/'
-  authors = '/author/'
-[permalinks.term]
-  categories = '/category/:slug/'
-  tags = '/tag/:slug/'
-  authors = '/author/:slug/'
-[permalinks.section]
-  pages = '/sider/'
-  posts = '/artikler/'
-  sponsors = '/sponsorer/'
-[permalinks.page]
-  pages = '/:slug/'
-  posts = '/:slug/'
-  sponsors = '/sponsorat/:slug/'
-  legacy = '/:slug/'
+[[permalinks]]
+  pattern = '/category/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/categories'
+[[permalinks]]
+  pattern = '/category/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/categories/**'
+[[permalinks]]
+  pattern = '/tag/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/tags'
+[[permalinks]]
+  pattern = '/tag/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/tags/**'
+[[permalinks]]
+  pattern = '/author/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/authors'
+[[permalinks]]
+  pattern = '/author/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/authors/**'
+[[permalinks]]
+  pattern = '/sider/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/pages'
+[[permalinks]]
+  pattern = '/artikler/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/posts'
+[[permalinks]]
+  pattern = '/sponsorer/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/sponsors'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/pages/**'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/posts/**'
+[[permalinks]]
+  pattern = '/sponsorat/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/sponsors/**'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/legacy/**'
 
 # Old WordPress ?p= IDs → URLs, kept out of the search index so redirects stay small.
 [outputFormats.WordPressIDs]
@@ -48,16 +97,27 @@ summaryLength = 35
   isPlainText = true
   notAlternative = true
 
+[outputFormats.Combined]
+  mediaType = 'application/xml'
+  baseName = 'sitemap'
+  isPlainText = true
+  notAlternative = true
+  root = true
+
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'WordPressIDs']
+  home = ['HTML']
+  page = ['HTML']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
 
 [params]
   logo = '/images/hal9k-logo.svg'
 
 [languages]
 [languages.da]
-  languageCode = 'da-DK'
-  languageName = 'Dansk'
+  locale = 'da-DK'
+  label = 'Dansk'
   weight = 1
   [languages.da.params]
     description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
@@ -82,8 +142,8 @@ summaryLength = 35
   url = '/da/bliv-medlem/'
   weight = 50
 [languages.en]
-  languageCode = 'en-US'
-  languageName = 'English'
+  locale = 'en-US'
+  label = 'English'
   weight = 2
   [languages.en.params]
     description = 'Hackerspace in Aalborg, Denmark. A community for the creative use of technology, electronics, mechanics and software.'

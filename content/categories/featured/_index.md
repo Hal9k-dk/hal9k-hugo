@@ -1,1 +1,1 @@
-{"title": "Udvalgte posts", "url": "/category/featured/"}
+{"title": "Udvalgte posts"}

@@ -1,1 +1,1 @@
-{"title": "adgangskontrol", "url": "/tag/adgangskontrol/"}
+{"title": "adgangskontrol"}

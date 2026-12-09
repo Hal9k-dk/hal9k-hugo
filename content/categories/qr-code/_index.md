@@ -1,1 +1,1 @@
-{"title": "QR code", "url": "/category/qr-code/"}
+{"title": "QR code"}

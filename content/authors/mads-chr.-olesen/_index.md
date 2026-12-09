@@ -1,1 +1,1 @@
-{"title": "Mads Chr. Olesen", "url": "/author/mchro/"}
+{"title": "Mads Chr. Olesen"}

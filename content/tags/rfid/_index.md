@@ -1,1 +1,1 @@
-{"title": "RFID", "url": "/tag/rfid/"}
+{"title": "RFID"}

@@ -1,1 +1,1 @@
-{"title": "open source", "url": "/category/open-source/"}
+{"title": "open source"}
