@@ -1,10 +1,4 @@
 {{ define "main" }}
-{{ if eq site.Language.Lang "da" }}
-{{/* Auto-serve: non-Danish browsers go to /en/ once per session. Flag 'en' (set by visiting /en/ or the front page) keeps redirecting so the front page matches the overlay used on every other Danish page; an explicit Dansk choice sets 'da' and stops it. */}}
-<script>try{const f=sessionStorage.getItem('hal9k-lang');if(f==='en'||(!f&&!/^da\b/.test(navigator.language||''))){sessionStorage.setItem('hal9k-lang','en');location.replace('/en/')}}catch(e){}</script>
-{{ else }}
-<script>try{sessionStorage.setItem('hal9k-lang','en')}catch(e){}</script>
-{{ end }}
 <section class="hero"><div><p class="eyebrow">{{ i18n "heroEyebrow" }}</p><h1>{{ i18n "heroHeading1" }}<br>{{ i18n "heroHeading2" }}<br><span>{{ i18n "heroHeading3" }}</span></h1><p class="intro">{{ i18n "heroIntro" }}</p><div class="actions"><a class="button" href="{{ "find-os/" | relLangURL }}">{{ i18n "heroCtaVisit" }} →</a><a href="{{ "hal9k/" | relLangURL }}">{{ i18n "heroCtaAbout" }}</a></div></div><aside class="hero-panel"><span class="terminal-label">hal9k@aalborg:~$</span><pre><code>&gt; {{ i18n "terminalOpenSpace" }}
 
 {{ i18n "terminalTopics" }}
@@ -12,9 +6,7 @@
 &gt; {{ i18n "terminalWelcome" }}<span class="cursor">_</span></code></pre><p>{{ i18n "terminalOpenHours" | safeHTML }}<br>{{ i18n "terminalAddress" }}</p></aside></section>
 <section class="article-section"><div class="section-heading"><div><p class="eyebrow">{{ i18n "projectsEyebrow" }}</p><h2>{{ i18n "projectsHeading" }}</h2></div><a href="{{ "artikler/" | relLangURL }}">{{ i18n "allArticlesLink" }}</a></div>
 {{ if eq site.Language.Lang "da" }}{{ partial "search.html" . }}{{ end }}
-{{/* Posts exist only in Danish; both front pages paginate the da site's posts. site.Sites is weight-ordered, so index 0 is da. */}}
-{{ $da := index site.Sites 0 }}
-{{ $pages := where $da.RegularPages "Type" "posts" }}
+{{ $pages := where site.RegularPages "Type" "posts" }}
 {{ $paginator := .Paginate $pages.ByDate.Reverse }}
 <div class="cards">{{ range $paginator.Pages }}{{ partial "card.html" . }}{{ end }}</div>
 {{ partial "pagination.html" . }}

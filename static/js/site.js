@@ -3,15 +3,16 @@
 // Danish is the fallback so cached pages without the meta keep working.
 const I18N = (() => { try { const m = document.querySelector('meta[name="site-i18n"]'); return m ? JSON.parse(m.content) : {}; } catch (_) { return {}; } })();
 const msg = (da, key) => I18N[key] || da;
+const siteLanguage = document.documentElement.lang === 'en' ? 'en' : 'da';
 let indexPromise;
 // A failed load is forgotten so the next search can retry it. The lowercased
 // search text (title, author names and slugs, body) is built once here rather
 // than on every keystroke.
-const loadIndex = () => indexPromise ||= fetch('/index.json').then(r => { if (!r.ok) throw new Error('Index unavailable'); return r.json(); }).then(index => { index.articles.forEach(a => { a.haystack = (a.title + ' ' + (a.authors || []).join(' ') + ' ' + a.text).toLocaleLowerCase('da'); }); return index; }).catch(error => { indexPromise = undefined; throw error; });
+const loadIndex = () => indexPromise ||= fetch('/da/index.json').then(r => { if (!r.ok) throw new Error('Index unavailable'); return r.json(); }).then(index => { index.articles.forEach(a => { a.haystack = (a.title + ' ' + (a.authors || []).join(' ') + ' ' + a.text).toLocaleLowerCase('da'); }); return index; }).catch(error => { indexPromise = undefined; throw error; });
 const query = new URLSearchParams(location.search);
 const legacyId = query.get('p') || query.get('page_id') || query.get('attachment_id');
 if (legacyId && /^\d+$/.test(legacyId)) {
-  fetch('/wordpress-ids.json').then(r => r.json()).then(ids => { const target = ids[legacyId]; if (target && target.startsWith('/')) location.replace(target + location.hash); }).catch(() => {});
+  fetch('/da/wordpress-ids.json').then(r => r.json()).then(ids => { const target = ids[legacyId]; if (target && target.startsWith('/')) location.replace(target + location.hash); }).catch(() => {});
 }
 // Reimplementation of the battery-life calculator from the original article.
 const calculator = document.querySelector('.calculator');
@@ -58,7 +59,7 @@ if (search) {
         const shown = matches.slice(0, 20);
         // The prefix comes from the i18n meta without the count — append it here.
         status.textContent = (matches.length === 1 ? msg('1 artikel fundet', 'searchOneResult') : matches.length + ' ' + msg('artikler fundet', 'searchNPlural')) + (matches.length > shown.length ? ' – ' + msg('viser de første', 'searchShowingFirstPrefix') + ' ' + shown.length : '');
-        shown.forEach(a => { const li = document.createElement('li'); const link = document.createElement('a'); link.href = a.url; link.textContent = a.title; li.append(link); results.append(li); });
+        shown.forEach(a => { const li = document.createElement('li'); const link = document.createElement('a'); link.href = a.url.replace(/^\/(?:da|en)\//, `/${siteLanguage}/`); link.textContent = a.title; li.append(link); results.append(li); });
       } catch (_) { status.textContent = msg('Søgning kunne ikke indlæses. Prøv igen.', 'searchError'); }
     }, 180);
   });
