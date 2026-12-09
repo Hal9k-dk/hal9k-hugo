@@ -121,3 +121,5 @@ other = 'articles found'
 other = 'showing the first'
 [searchError]
 other = 'The search could not be loaded. Try again.'
+[rssDanish]
+other = 'RSS (Danish)'
