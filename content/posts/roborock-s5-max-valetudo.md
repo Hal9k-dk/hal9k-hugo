@@ -3,7 +3,7 @@ title: "Rescuing a Roborock S5 Max: root shell, open source, no cloud"
 description: "An end-of-life robot vacuum turns out to be a quad-core ARM Linux box on wheels. One evening of FEL rooting later, it has root SSH and runs Valetudo instead of the vendor cloud."
 date: 2026-12-01T23:43:00+01:00
 type: posts
-url: /roborock-s5-max-valetudo/
+slug: roborock-s5-max-valetudo
 authors: ["Falke Carlsen"]
 categories: ["Projekter"]
 tags: ["Valetudo", "Roborock", "Home Assistant", "Linux"]
