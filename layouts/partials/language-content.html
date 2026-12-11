@@ -1,0 +1,22 @@
+{{- /* WordPress bodies hard-code root-relative page links; resolve those per language without changing asset paths. */ -}}
+{{- $content := .Content -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $routes := dict -}}
+{{- range .Site.RegularPages -}}
+  {{- $source := replaceRE "^/(da|en)/" "/" .RelPermalink -}}
+  {{- $routes = merge $routes (dict $source .RelPermalink) -}}
+{{- end -}}
+{{- if eq $lang "en" -}}
+  {{- $da := index hugo.Sites 0 -}}
+  {{- range $da.RegularPages -}}
+    {{- $source := replaceRE "^/(da|en)/" "/" .RelPermalink -}}
+    {{- if not (index $routes $source) -}}
+      {{- $routes = merge $routes (dict $source .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $source, $target := $routes -}}
+  {{- $content = replace $content (printf `href="%s` $source) (printf `href="%s` $target) -}}
+  {{- $content = replace $content (printf `href='%s` $source) (printf `href='%s` $target) -}}
+{{- end -}}
+{{- return $content -}}

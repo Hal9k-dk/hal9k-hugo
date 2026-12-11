@@ -1,1 +1,1 @@
-{"title": "danskebank", "url": "/tag/danskebank/"}
+{"title": "danskebank"}

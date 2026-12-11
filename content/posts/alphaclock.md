@@ -2,7 +2,7 @@
 title: "The Alphaclock"
 date: 2026-11-22T12:05:00+01:00
 type: posts
-url: /alphaclock/
+slug: alphaclock
 authors: ["Torsten Martinsen"]
 categories: ["Projekter"]
 tags: ["clock", "ESP32", "silly"]

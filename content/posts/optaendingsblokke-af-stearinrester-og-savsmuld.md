@@ -2,7 +2,7 @@
 title: "Optændingsblokke af stearinrester og savsmuld"
 date: 2026-11-05T17:30:00+01:00
 type: posts
-url: /optaendingsblokke-af-stearinrester-og-savsmuld/
+slug: optaendingsblokke-af-stearinrester-og-savsmuld
 authors: ["Falke Carlsen"]
 categories: ["Projekter"]
 tags: ["genbrug"]

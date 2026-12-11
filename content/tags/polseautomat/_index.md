@@ -1,1 +1,1 @@
-{"title": "pølseautomat", "url": "/tag/polseautomat/"}
+{"title": "pølseautomat"}

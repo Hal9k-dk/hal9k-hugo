@@ -1,1 +1,1 @@
-{"title": "cykellygte", "url": "/tag/cykellygte/"}
+{"title": "cykellygte"}

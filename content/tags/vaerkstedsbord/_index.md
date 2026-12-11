@@ -1,1 +1,1 @@
-{"title": "Værkstedsbord", "url": "/tag/vaerkstedsbord/"}
+{"title": "Værkstedsbord"}

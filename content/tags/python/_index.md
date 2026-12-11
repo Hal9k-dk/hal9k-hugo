@@ -1,1 +1,1 @@
-{"title": "Python", "url": "/tag/python/"}
+{"title": "Python"}

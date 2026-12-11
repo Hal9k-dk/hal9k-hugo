@@ -1,1 +1,1 @@
-{"title": "Exclude", "url": "/category/exclude/"}
+{"title": "Exclude"}

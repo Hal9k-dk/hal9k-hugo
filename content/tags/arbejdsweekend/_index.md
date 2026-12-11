@@ -1,1 +1,1 @@
-{"title": "arbejdsweekend", "url": "/tag/arbejdsweekend/"}
+{"title": "arbejdsweekend"}

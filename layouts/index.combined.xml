@@ -1,0 +1,22 @@
+{{- $urls := dict -}}
+{{- range hugo.Sites -}}
+  {{- with .Home -}}
+    {{- $urls = merge $urls (dict .Permalink .) -}}
+  {{- end -}}
+  {{- range .Pages -}}
+    {{- if and .Permalink (not .Params.noindex) -}}
+      {{- $urls = merge $urls (dict .Permalink .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range $loc, $page := $urls }}
+  <url>
+    <loc>{{ $loc }}</loc>
+    {{- with $page.Lastmod }}
+    <lastmod>{{ .Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+</urlset>

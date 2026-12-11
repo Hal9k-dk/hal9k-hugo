@@ -1,1 +1,1 @@
-{"title": "træ", "url": "/tag/trae/"}
+{"title": "træ"}

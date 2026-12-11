@@ -1,1 +1,1 @@
-{"title": "Woodworking", "url": "/tag/woodworking/"}
+{"title": "Woodworking"}

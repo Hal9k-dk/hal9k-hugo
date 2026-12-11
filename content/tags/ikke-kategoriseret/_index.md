@@ -1,1 +1,1 @@
-{"title": "Ikke kategoriseret", "url": "/tag/ikke-kategoriseret/"}
+{"title": "Ikke kategoriseret"}

@@ -10,12 +10,15 @@
   } catch (_) { /* Theme switching still works when storage is unavailable. */ }
   if (choice) root.dataset.theme = choice;
   const isDark = () => (choice || (system.matches ? 'dark' : 'light')) === 'dark';
+  // UI strings from the site-i18n meta tag; Danish fallback for cached pages without it.
+  let I18N = {};
+  try { const m = document.querySelector('meta[name="site-i18n"]'); if (m) I18N = JSON.parse(m.content); } catch (_) {}
   const updateButton = () => {
     const button = document.getElementById('theme-toggle');
     if (!button) return;
     button.hidden = false;
     button.setAttribute('aria-pressed', String(isDark()));
-    button.title = isDark() ? 'Skift til lyst tema' : 'Skift til mørkt tema';
+    button.title = isDark() ? (I18N.switchToLightTheme || 'Skift til lyst tema') : (I18N.switchToDarkTheme || 'Skift til mørkt tema');
     button.querySelector('[data-theme-icon]').textContent = isDark() ? '☾' : '☀';
   };
   document.addEventListener('DOMContentLoaded', () => {

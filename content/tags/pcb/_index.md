@@ -1,1 +1,1 @@
-{"title": "PCB", "url": "/tag/pcb/"}
+{"title": "PCB"}

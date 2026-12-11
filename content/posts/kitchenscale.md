@@ -2,7 +2,7 @@
 title: "Making a kitchen scale rechargeable"
 date: 2026-12-04T21:34:00+01:00
 type: posts
-url: /kitchenscale/
+slug: kitchenscale
 authors: ["Torsten Martinsen"]
 categories: ["Projekter"]
 tags: ["hacks"]

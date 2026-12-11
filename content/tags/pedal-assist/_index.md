@@ -1,1 +1,1 @@
-{"title": "pedal assist", "url": "/tag/pedal-assist/"}
+{"title": "pedal assist"}

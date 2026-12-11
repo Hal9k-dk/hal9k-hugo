@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da">
+<html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +8,25 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ site.Language.Locale }}">
   {{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  {{ if .IsTranslated }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}<link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">{{ end }}
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
+  {{ $i18n := dict "searchOneResult" (i18n "searchOneResult") "searchNPlural" (i18n "searchNPlural") "searchShowingFirstPrefix" (i18n "searchShowingFirstPrefix") "searchError" (i18n "searchError") "switchToLightTheme" (i18n "switchToLightTheme") "switchToDarkTheme" (i18n "switchToDarkTheme") }}
+  <meta name="site-i18n" content='{{ $i18n | jsonify }}'>
   <script src="{{ "js/theme.js" | relURL }}"></script>
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}">
-  <link rel="alternate" type="application/rss+xml" title="Hal9k" href="{{ "index.xml" | absURL }}">
+  <link rel="alternate" type="application/rss+xml" title="Hal9k" href="{{ "index.xml" | relURL }}">
   <script defer src="{{ "js/site.js" | relURL }}"></script>
 </head>
 <body>
-<a class="skip" href="#main">Spring til indhold</a>
+<a class="skip" href="#main">{{ i18n "skipToContent" }}</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="/" aria-label="Hal9k forside"><img src="{{ site.Params.logo | relURL }}" alt="Hal9k" width="280" height="103"></a>
-  <nav aria-label="Hovedmenu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mørkt tema" aria-pressed="false" hidden><span data-theme-icon aria-hidden="true">☾</span><span>Mørkt tema</span></button></nav>
+  <a class="brand" href="{{ "" | relLangURL }}" aria-label="{{ i18n "homeAria" }}"><img src="{{ site.Params.logo | relURL }}" alt="Hal9k" width="280" height="103"></a>
+  <nav aria-label="{{ i18n "mainMenu" }}">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button id="theme-toggle" class="theme-toggle" type="button" aria-label="{{ i18n "darkTheme" }}" aria-pressed="false" hidden><span data-theme-icon aria-hidden="true">☾</span><span>{{ i18n "darkTheme" }}</span></button>{{ $other := "en" }}{{ if eq $.Lang "en" }}{{ $other = "da" }}{{ end }}{{ $target := "" }}{{ range .AllTranslations }}{{ if eq .Lang $other }}{{ $target = .RelPermalink }}{{ end }}{{ end }}{{ with $target }}<a class="lang-switch" href="{{ . }}" hreflang="{{ $other }}" title="{{ i18n "langSwitchTitle" }}">{{ i18n "langSwitch" }}</a>{{ end }}</nav>
 </div></header>
 <main id="main" class="wrap">{{ block "main" . }}{{ end }}</main>
-<footer><div class="wrap footer-grid"><div><strong>HAL9K</strong><p>Sofiendalsvej 80<br>9200 Aalborg SV<br>CVR: 33444524</p><a href="/find-os/">Åbent torsdag fra kl. 19.00 →</a></div><div><strong>Foreningen</strong><a href="/hal9k/">Om Hal9k</a><a href="/historie/">Historie</a><a href="/hal9k/bestyrelsen/">Bestyrelsen</a><a href="/hal9k/vedtaegter/">Vedtægter</a><a href="/sponsorer/">Sponsorer</a></div><div><strong>Find rundt</strong><a href="/sider/">Alle sider</a><a href="/sporgsmal-vi-bliver-stillet-hele-tiden/">Ofte stillede spørgsmål</a><a href="/kontakt/">Kontakt</a><a href="/databeskyttelse/">Databeskyttelse</a><a href="/index.xml">RSS</a></div></div></footer>
+<footer><div class="wrap footer-grid"><div><strong>HAL9K</strong><p>Sofiendalsvej 80<br>9200 Aalborg SV<br>{{ i18n "footerCvr" }}</p><a href="{{ "find-os/" | relLangURL }}">{{ i18n "footerOpenHours" }}</a></div><div><strong>{{ i18n "footerForeningenHeading" }}</strong><a href="{{ "hal9k/" | relLangURL }}">{{ i18n "footerAboutHeading" }}</a><a href="{{ "historie/" | relLangURL }}">{{ i18n "footerHistory" }}</a><a href="{{ "hal9k/bestyrelsen/" | relLangURL }}">{{ i18n "footerBoard" }}</a><a href="/hal9k/vedtaegter/">{{ i18n "footerBylaws" }}</a><a href="{{ "sponsorer/" | relLangURL }}">{{ i18n "footerSponsors" }}</a></div><div><strong>{{ i18n "footerFindHeading" }}</strong><a href="{{ "sider/" | relLangURL }}">{{ i18n "allPages" }}</a><a href="{{ "sporgsmal-vi-bliver-stillet-hele-tiden/" | relLangURL }}">{{ i18n "footerFaq" }}</a><a href="{{ "kontakt/" | relLangURL }}">{{ i18n "footerContact" }}</a><a href="/databeskyttelse/">{{ i18n "footerPrivacy" }}</a><a href="{{ "index.xml" | relURL }}">{{ i18n "rssDanish" }}</a></div></div></footer>
 </body></html>
