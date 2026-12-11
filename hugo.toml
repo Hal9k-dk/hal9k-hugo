@@ -1,6 +1,6 @@
 baseURL = 'https://hal9k.dk/'
 defaultContentLanguage = 'da'
-defaultContentLanguageInSubdir = true
+defaultContentLanguageInSubdir = false
 disableDefaultSiteRedirect = true
 disableKinds = ['sitemap']
 title = 'Hal9k'
@@ -123,11 +123,11 @@ summaryLength = 35
     description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
 [[languages.da.menus.main]]
   name = 'Kig forbi'
-  url = '/da/find-os/'
+  url = '/find-os/'
   weight = 20
 [[languages.da.menus.main]]
   name = 'Om Hal9k'
-  url = '/da/hal9k/'
+  url = '/hal9k/'
   weight = 30
 [[languages.da.menus.main]]
   name = 'Wiki ↗'
@@ -135,11 +135,11 @@ summaryLength = 35
   weight = 40
 [[languages.da.menus.main]]
   name = 'T-shirts'
-  url = '/da/t-shirts/'
+  url = '/t-shirts/'
   weight = 45
 [[languages.da.menus.main]]
   name = 'Bliv medlem'
-  url = '/da/bliv-medlem/'
+  url = '/bliv-medlem/'
   weight = 50
 [languages.en]
   locale = 'en-US'

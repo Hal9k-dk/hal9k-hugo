@@ -68,24 +68,25 @@ if not (PUBLIC / 'index.html').is_file():
 
 # Language-specific pages and outputs.
 for route in (
-    'da/index.html', 'en/index.html',
-    'da/find-os/index.html', 'en/find-os/index.html',
-    'da/t-shirts/index.html', 'en/t-shirts/index.html',
-    'da/kitchenscale/index.html', 'en/kitchenscale/index.html',
-    'da/sponsorat/kabi/index.html', 'en/sponsorat/kabi/index.html',
-    'da/index.json', 'da/wordpress-ids.json', 'da/index.xml',
+    'index.html', 'en/index.html',
+    'find-os/index.html', 'en/find-os/index.html',
+    't-shirts/index.html', 'en/t-shirts/index.html',
+    'kitchenscale/index.html', 'en/kitchenscale/index.html',
+    'sponsorat/kabi/index.html', 'en/sponsorat/kabi/index.html',
+    'index.json', 'wordpress-ids.json', 'index.xml',
     'sitemap.xml',
 ):
     require_file(route)
 
 for route in (
-    'find-os/index.html', 'kitchenscale/index.html', 'sponsorat/kabi/index.html',
-    'author/jbr/index.html', 'category/events/index.html', 'tag/arduino/index.html',
+    'da/index.html', 'da/find-os/index.html', 'da/kitchenscale/index.html',
     'en/index.json', 'en/wordpress-ids.json', 'en/index.xml',
     'da/sitemap.xml', 'en/sitemap.xml',
 ):
     if (PUBLIC / route).exists():
-        errors.add(f'Unexpected unprefixed or duplicate output: /{route}')
+        errors.add(f'Unexpected duplicate output: /{route}')
+if (PUBLIC / 'da').exists():
+    errors.add('Danish pages must not be published under /da/')
 
 sitemaps = list(PUBLIC.rglob('sitemap.xml'))
 if sitemaps != [PUBLIC / 'sitemap.xml']:
@@ -101,8 +102,10 @@ else:
             errors.add('Combined sitemap contains duplicate URLs')
         for url in urls:
             path = urlsplit(url).path
-            if not path.startswith(('/da/', '/en/')):
-                errors.add(f'Sitemap URL is not language-prefixed: {url}')
+            if path.startswith('/da/'):
+                errors.add(f'Sitemap URL must not use the /da/ prefix: {url}')
+            if not path.startswith('/en/') and path != '/' and not (PUBLIC / unquote(path).lstrip('/') / 'index.html').is_file():
+                errors.add(f'Sitemap URL has no matching page: {url}')
     except (ET.ParseError, OSError) as exc:
         errors.add(f'Cannot parse combined sitemap: {exc}')
 
@@ -124,23 +127,15 @@ for source in (ROOT / 'static').rglob('*'):
         errors.add(f'Missing shared static file: {relative}')
     elif digest(source) != digest(deployed):
         errors.add(f'Shared static file changed: {relative}')
-    # The static root chooser shares the filename with Hugo's language homes.
-    if relative.as_posix() == 'index.html':
-        continue
-    for lang in ('da', 'en'):
+    # The static root chooser was removed; no static file may overwrite a page.
+    for lang in ('en',):
         if (PUBLIC / lang / relative).exists():
             errors.add(f'Shared static file duplicated under /{lang}/: {relative}')
 
-# The only non-HTML files in a language tree are the one Danish data/feed set.
-allowed_non_html = {
-    'da/index.json', 'da/wordpress-ids.json', 'da/index.xml',
-}
-for lang in ('da', 'en'):
-    for path in (PUBLIC / lang).rglob('*'):
-        if path.is_file() and path.suffix.lower() != '.html':
-            relative = path.relative_to(PUBLIC).as_posix()
-            if relative not in allowed_non_html:
-                errors.add(f'Unexpected non-HTML language output: {relative}')
+# English is the only language subtree, and it contains HTML only.
+for path in (PUBLIC / 'en').rglob('*'):
+    if path.is_file() and path.suffix.lower() != '.html':
+        errors.add(f'Unexpected non-HTML English output: {path.relative_to(PUBLIC)}')
 
 html_files = list(PUBLIC.rglob('*.html'))
 for path in html_files:
@@ -153,22 +148,28 @@ for source in (ROOT / 'migration/duplicates').glob('*.html'):
     if front.get('wordpress_id'):
         duplicate_ids.add(front['wordpress_id'])
 
+def is_redirect(path, target):
+    if not path.is_file():
+        return False
+    text = path.read_text()
+    return ('http-equiv="refresh"' in text or 'http-equiv=refresh' in text) and target in text
+
+
 published_urls = set()
 for page in report['pages']:
     url = unquote(page['url']).strip('/')
     if page['published']:
         if page.get('id') in duplicate_ids:
-            for lang in ('da', 'en'):
-                if (PUBLIC / lang / url / 'index.html').exists():
-                    errors.add(f'Duplicate WordPress page was built: /{lang}/{url}/')
+            built = [
+                PUBLIC / url / 'index.html',
+                PUBLIC / 'en' / url / 'index.html',
+            ]
+            if any(p.is_file() and not is_redirect(p, '/floppy-disks-the-best-tv-remote-for-kids/') for p in built):
+                errors.add(f'Duplicate WordPress page was built: /{url}/')
             continue
         published_urls.add('/' + url + '/')
-        path = PUBLIC / 'da' / url / 'index.html'
-        if not path.is_file():
-            errors.add(f'Migrated Danish page not built: /da/{url}/')
-        old_path = PUBLIC / url / 'index.html'
-        if old_path.exists():
-            errors.add(f'Old unprefixed page route still exists: /{url}/')
+        if not (PUBLIC / url / 'index.html').is_file():
+            errors.add(f'Migrated Danish page not built: /{url}/')
 
 # Imported non-public records must never enter the deployable content tree.
 for source in (ROOT / 'content').rglob('*.html'):
@@ -181,39 +182,50 @@ published_urls.add('/sponsorer/')
 for page in report['pages']:
     url = unquote(page['url']).strip('/')
     if not page['published'] and '/' + url + '/' not in published_urls:
-        if (PUBLIC / 'da' / url / 'index.html').exists():
-            errors.add(f'Unpublished WordPress record was built: /da/{url}/')
+        if (PUBLIC / url / 'index.html').exists():
+            errors.add(f'Unpublished WordPress record was built: /{url}/')
 
-index_path = PUBLIC / 'da/index.json'
+index_path = PUBLIC / 'index.json'
 index = {}
 if index_path.is_file():
     index = json.loads(index_path.read_text())
     urls = [article['url'] for article in index['articles']]
-    if any(not url.startswith('/da/') for url in urls):
-        errors.add('Danish JSON contains a non-Danish article URL')
-    duplicate_url = '/da/floppy-disks-the-best-tv-remote-for-kids-2/'
+    if any(url.startswith('/en/') or url.startswith('/da/') for url in urls):
+        errors.add('Danish JSON contains a prefixed article URL')
+    if any(not (PUBLIC / unquote(url).lstrip('/') / 'index.html').is_file() for url in urls):
+        errors.add('Danish JSON contains an article URL that was not built')
+    if any(article.get('urlEn') and not article['urlEn'].startswith('/en/') for article in index['articles']):
+        errors.add('Danish JSON contains a malformed English article URL')
+    duplicate_url = '/floppy-disks-the-best-tv-remote-for-kids-2/'
     if any(article['url'] == duplicate_url for article in index['articles']):
         errors.add('Duplicate Floppy Disks article is still indexed')
-    for lang in ('da', 'en'):
-        if (PUBLIC / lang / duplicate_url.lstrip('/').replace('da/', '') / 'index.html').exists():
-            errors.add(f'Duplicate Floppy Disks page should not be published under /{lang}/')
+    if any(
+        not is_redirect(p, '/floppy-disks-the-best-tv-remote-for-kids/')
+        for p in (PUBLIC / duplicate_url.lstrip('/') / 'index.html', PUBLIC / 'en' / duplicate_url.lstrip('/') / 'index.html')
+        if p.is_file()
+    ):
+        errors.add('Duplicate Floppy Disks URL must only be a redirect to the canonical article')
 else:
-    errors.add('Missing /da/index.json')
+    errors.add('Missing /index.json')
 
 # A few representative cards must stay inside their own language tree.
-for lang, section in (('da', 'artikler'), ('en', 'artikler'), ('da', 'sponsorer'), ('en', 'sponsorer')):
-    path = PUBLIC / lang / section / 'index.html'
+for lang, section in (('da', ''), ('en', 'en/')):
+    path = PUBLIC / section / 'artikler' / 'index.html'
     if not path.is_file():
-        errors.add(f'Missing listing page: /{lang}/{section}/')
+        errors.add(f'Missing listing page: /{section}artikler/')
         continue
     cards = CardLinks()
     cards.feed(path.read_text())
     if not cards.finished:
-        errors.add(f'No card found on /{lang}/{section}/')
+        errors.add(f'No card found on /{section}artikler/')
         continue
     for href in cards.hrefs:
-        if href.startswith('/') and not href.startswith(f'/{lang}/'):
-            errors.add(f'Card on /{lang}/{section}/ links outside its language: {href}')
+        if not href.startswith('/'):
+            continue
+        if lang == 'en' and not href.startswith('/en/'):
+            errors.add(f'English card links outside /en/: {href}')
+        if lang == 'da' and href.startswith(('/en/', '/da/')):
+            errors.add(f'Danish card links to a prefixed URL: {href}')
 
 for file in PUBLIC.rglob('*'):
     if not file.is_file():

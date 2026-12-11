@@ -2,21 +2,22 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Publish distinct Danish `/da/` and English `/en/` sites, choose the root destination from browser preferences, and render each shared post and sponsor source in both languages without duplicating media.
+> **Amendment (2026-12-11):** The final decision is Danish at the site root and English under `/en/`. Old Danish URLs are therefore unchanged; `/da/` is not published. The root-language chooser was removed; language negotiation happens only in the container's Nginx. The tasks below record the earlier `/da/` plan and are superseded where they conflict.
 
-**Architecture:** Hugo’s language subdirectories and `sites.matrix.languages` produce the two HTML trees from translated static pages and shared post/sponsor sources. A small root-language chooser is a shared static HTML entry point; no runtime chrome overlay remains. One root sitemap is generated from both sites, while search and WordPress-ID JSON plus RSS are emitted only once under `/da/`.
+**Goal:** Publish Danish at `/` and English under `/en/`, render each shared post and sponsor source in both languages without duplicating media, and keep every pre-existing Danish URL working.
+
+**Architecture:** Hugo renders Danish at the root (`defaultContentLanguageInSubdir = false`) and English at `/en/`. One source per shared post/sponsor is rendered in both languages. Data outputs (`index.json`, `wordpress-ids.json`, `index.xml`) live at the root; one combined sitemap covers both languages. The container's Nginx sends English-preferring visitors from `/` to `/en/`; Danish and every other visitor get the root page.
 
 **Tech Stack:** Hugo 0.168 extended, TOML configuration, Go templates, static HTML/JavaScript, Python standard-library site validator.
 
-**Spec:** Approved in conversation on 2026-12-09; key decisions: Danish under `/da/`, English under `/en/`; break old unprefixed page URLs; use shared posts and sponsor sources rendered in both sites; no chrome overlay; root browser-language chooser; one combined root sitemap; static assets shared; compare main vs result size and ensure media is not duplicated.
+**Spec:** Approved in conversation on 2026-12-09, amended 2026-12-11; key decisions: Danish at `/`, English under `/en/`; all old Danish URLs retained; `/da/` not published; shared posts and sponsor sources rendered in both sites; no chrome overlay; root language negotiation in Nginx only; one combined root sitemap; static assets shared.
 
 ## Global Constraints
 
 - Hugo v0.168.0 extended is available at `/usr/local/bin/hugo`.
-- Every published URL is language-prefixed (`/da/…` or `/en/…`); old unprefixed page URLs are not preserved as aliases.
-- One source file per post and sponsor; Hugo renders those sources in both languages using a language matrix.
-- Shared media, CSS, JS, fonts and other static files stay at the output root once; do not copy them into either language directory.
-- `/da/index.json`, `/da/wordpress-ids.json`, and `/da/index.xml` are single Danish outputs; `/sitemap.xml` is one combined root sitemap.
+- Every pre-existing Danish URL is preserved at the root; English URLs are under `/en/`; `/da/` is not published.
+- Shared media, CSS, JS, fonts and other static files stay at the output root once; do not copy them into `/en/`.
+- `/index.json`, `/wordpress-ids.json`, and `/index.xml` are single Danish outputs at the root; `/sitemap.xml` is one combined root sitemap.
 - English and Danish static pages remain separate translated sources; language-specific interface text remains in the existing i18n files.
 - The root chooser routes to the first supported language in `navigator.languages`, falls back to `navigator.language`, and defaults to Danish.
 - Remove the chrome overlay and its data file; no article-body language transformation or session chrome flag.
