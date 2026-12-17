@@ -10,7 +10,7 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="{{ site.Language.Locale }}">
   {{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
-  {{ if .IsTranslated }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}<link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">{{ end }}
+  {{ if .IsTranslated }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}{{ with index (where .AllTranslations "Language.Lang" "da") 0 }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
   {{ $i18n := dict "searchOneResult" (i18n "searchOneResult") "searchNPlural" (i18n "searchNPlural") "searchShowingFirstPrefix" (i18n "searchShowingFirstPrefix") "searchError" (i18n "searchError") "switchToLightTheme" (i18n "switchToLightTheme") "switchToDarkTheme" (i18n "switchToDarkTheme") }}
