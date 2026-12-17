@@ -1,6 +1,16 @@
 {{- /* WordPress bodies hard-code root-relative page links; resolve those per language without changing asset paths. */ -}}
 {{- $content := .Content -}}
 {{- $lang := .Site.Language.Lang -}}
+{{- /* The home page is not a RegularPage, so rewrite href="/" on its own before the route loop. */ -}}
+{{- $home := .Site.Home.RelPermalink -}}
+{{- if ne $home "/" -}}
+  {{- $content = replace $content `href="/"` (printf `href="%s"` $home) -}}
+  {{- $content = replace $content `href='/'` (printf `href='%s'` $home) -}}
+  {{- $content = replace $content `href="/#` (printf `href="%s#` $home) -}}
+  {{- $content = replace $content `href='/#` (printf `href='%s#` $home) -}}
+  {{- $content = replace $content `href="/?` (printf `href="%s?` $home) -}}
+  {{- $content = replace $content `href='/?` (printf `href='%s?` $home) -}}
+{{- end -}}
 {{- $routes := dict -}}
 {{- range .Site.RegularPages -}}
   {{- $source := replaceRE "^/(da|en)/" "/" .RelPermalink -}}
