@@ -1,8 +1,7 @@
 ---
 title: "A bang in the basement: fixing a 26-year-old Miele W 8540"
-description: "A loud bang, a flashing Rinse LED and a drum that won't turn. The motor was fine; a welded relay and a blown fuse on the power board were not. About 265 kr of parts from RS."
+description: "A loud bang, a flashing Rinse LED and a drum that won't turn. The motor was fine; a welded relay and a blown fuse on the power board were not. 265 kr of parts from RS, spares included."
 date: 2026-12-17T21:00:00+01:00
-draft: true
 type: posts
 url: /miele-w8540-relay-repair/
 authors: ["Falke Carlsen"]
@@ -15,11 +14,18 @@ About an hour into an ordinary wash, our Miele Novotronic W 8540 made a
 **loud bang**, loud enough to shake the floor upstairs. From then on, every
 programme did the same thing: it filled with water, flashed the **Vask** and
 **Skylning** (Wash and Rinse) LEDs rapidly, and gave up with **Skylning +
-Slut** lit steadily. The drum never moved.
+Slut** (Rinse + End) lit steadily. The drum never moved.
 
-The user manual's advice for this is "call a technician". The machine is
-about 26 years old, from Miele's W 800/W 900 series, and otherwise in good
-shape, so I opened it up instead.
+The user manual's advice for this is "call a technician". But the machine
+is about 26 years old, from Miele's W 800/W 900 series, and that's exactly
+why it's worth repairing. It was built to last and built to be serviced: a
+heavy cabinet and drum, a plain universal motor with replaceable brushes, a
+power board that unclips in a minute, through-hole parts you can solder,
+an off-the-shelf Schrack relay and a standard TR5 fuse, and a paper wiring
+diagram. Many newer machines put the motor drive and controller on one
+coated, surface-mount module that's only sold whole, if at all, often at a
+price close to that of a cheap new machine. Here the fault came down to
+two cheap standard parts, so I opened it up instead.
 
 ![The W 8540 with its front swung open](/images/miele-front-open.jpg)
 
@@ -27,19 +33,20 @@ This post goes from fault to fix: research, opening the machine,
 measurements, the faulty parts, and replacing them. You need a multimeter
 and a soldering iron; you don't need to be an appliance technician.
 
-**TODO: status.** The repaired board is back in the machine, but I haven't
-run it yet. Update this with the result of the first test.
+Spoiler: it works again. After a new relay and a new fuse, the machine ran
+a full wash without complaint.
 
 ## Safety first
 
-- **Disconnect the mains before you open anything.** The machine may be
-  wired directly into the mains, so there may be no plug to pull.
-- **Drain the water through the filter first.** A machine that stopped
-  mid-programme can hold up to 25 l.
-- **Never run the machine with the front open.**
-- **Never power the board on the bench.** It carries mains voltage.
-- **Replace the fuse with a time-delay (T) fuse of the same rating.** Nothing
-  bigger, nothing faster.
+- **Isolate it.** It may be wired straight to the mains, so switch off the
+  breaker and check that L and N are both dead.
+- **Never power the board on the bench.** Much of it runs at mains
+  voltage.
+- **Same fuse only:** 6.3 A time-delay (T). A fast one blows on motor
+  inrush; a bigger one lets the next fault burn the board.
+- **Refit the pressure tube,** or the level sensor can't see the water.
+- **Before the first run,** check earth continuity from PE to the cabinet,
+  close the machine and stay next to it.
 
 ## What the blinking means
 
@@ -71,10 +78,23 @@ detected"**. The two usual causes:
 6. Swing the whole front open. It's hinged on the right.
 7. Unclip the power board from behind the programme selector.
 
-A pressure-sensor tube runs through the board. Pull it off when you take
-the board out, and remember to refit it.
+A pressure-sensor tube runs through the round cutout in the board (arrow).
+Pull it off when you take the board out, and remember to refit it.
 
-![The EL200-C power board in place, behind the control panel](/images/miele-el200c-board.jpg)
+![The EL200-C power board in place, behind the control panel. The arrow marks the cutout for the pressure-sensor tube](/images/miele-el200c-board.jpg)
+
+## The wiring diagram
+
+The wiring diagram, which covers Miele's Novo 3-Midi front loaders in the
+W 800/W 900 series, was the most useful thing I had. The power board is
+**1N1** (EL-2xx), with the controller **2N1** above it. The drum motor is **M5**, at the bottom right of the board block, with its field
+winding, armature and tacho. Next to it are the drain pump **M8**, the
+heating relay **K1/1** and heater **R**, the temperature sensor **R30**, and
+the water valves **Y1–Y3**. The mains comes in at the top left through the
+suppressor **Z1**.
+
+[![Wiring diagram for the Novo 3-Midi front loaders, W 800/W 900 series, with the power board 1N1 and the drum motor M5](/images/miele-novo3-midi-w800-w900-wiring-diagram.jpg)](/images/miele-novo3-midi-w800-w900-wiring-diagram.jpg)
+*Click for the full-size version. Diagram © Miele.*
 
 ## Measuring the board
 
@@ -82,22 +102,23 @@ All of this is done unpowered, on the bench. The only voltage involved is
 12 V from a bench supply on the relay coil.
 
 - **Fuse:** open circuit. Blown.
-- **Relay 6K1:** the coil clicks at 12 V, so it *looks* alive. But two
-  contact pairs stay shorted whether the coil is powered or not, and one of
-  them should be open at rest. The contacts have welded.
+- **Relay 6K1:** the coil clicks at 12 V, so it *looks* alive. But the
+  contacts don't change over: two contact pairs read shorted with the coil
+  powered and unpowered, and one of them should be open at rest. The
+  contacts have welded.
 - **Motor thyristors (2 × TN1215):** no shorts.
 - **Visual inspection:** nothing. No burn marks, no bulging, no smell. Both
   faults were invisible.
 
 ![The 6.3 A time-delay fuse, in the TR5 format](/images/miele-fuse.jpg)
 
-![The original relays: 6K1, an RT424012, on the left](/images/miele-relays-old.jpg)
+![The original relays. The arrow marks 6K1, an RT424012](/images/miele-relays-old.jpg)
 
 ## Measuring the motor before buying anything
 
 The LED code points at the motor, and if the motor had a shorted winding, a
 new fuse would blow the moment it switched on. So before ordering parts, I
-measured the motor at its plugs:
+measured the motor from the motor connector on the board:
 
 | Winding | Reading |
 |---|---|
@@ -108,6 +129,13 @@ measured the motor at its plugs:
 | Insulation to the frame | no leakage on any pin |
 
 The motor was fine.
+
+Later, while I was down at the motor checking the brushes anyway, I
+measured them directly. Pins 3 and 4 from the left on the motor's own
+connector, where the harness plugs into the motor, go to the **brushes**, and through them to the armature and its
+commutator. Expect about **4 Ω** there. Turn the drum slowly by hand
+while you measure: the reading should stay steady. If it jumps or goes open at some positions, a brush is worn
+down or sticking, or the commutator is dirty.
 
 One trap: the pin numbers printed on the board run the **opposite way** to
 the wiring diagram. Going by the numbers, one winding looked open. Measuring
@@ -125,31 +153,28 @@ and jerked the whole tub, which was the bang, and the fuse blew.
 
 ## Parts
 
-Both parts are standard and in stock at RS Components Denmark:
+Both parts are standard and available from RS Components Denmark:
 
 | Part | Type | RS no. |
 |---|---|---|
 | Relay 6K1 | TE/Schrack RT424012, 2 changeover contacts, 12 V DC coil, 8 A | [680-3830](https://dk.rs-online.com/web/p/effektrelaeer/6803830) |
 | Fuse | 6.3 A time-delay (T), 250 V, radial TR5 | [284-5423](https://dk.rs-online.com/web/p/ikke-tilbagestilbare-sikringer/2845423) (Schurter 0034.6623) or 611-9346 (RS PRO) |
 
-**TODO: which fuse went in**, the Schurter or the RS PRO.
-
-I bought 3 relays and 10 fuses, which came to **265 kr including VAT and
+I fitted the Schurter. I bought 3 relays and 10 fuses, which came to **265 kr including VAT and
 shipping**. The spares are for the next time. For comparison, a forum
 poster quoted about €80 for a Miele service visit and about €1,200 for a
 new machine.
 
 ## The repair
 
-Desolder the old relay and fuse, and solder in the new ones, with the relay
-the same way round as the old one. Then refit the board, reconnect the
-pressure tube and close the machine.
+Desolder the old relay and fuse, and solder in the new ones. Then refit
+the board, reconnect the pressure tube and close the machine.
 
-![The new RT424012 in place, fresh from the RS box](/images/miele-relay-new.jpg)
+![The new 6K1 (arrow) in place, fresh from the RS box](/images/miele-relay-new.jpg)
 
-The first test should be a spin programme with an empty drum.
-
-**TODO: result.** Did the drum turn? Did a full wash complete?
+For the first test, run a spin programme with the drum empty. Mine turned
+straight away, and after that a full wash ran from start to finish with no
+flashing LEDs.
 
 ## Side find: the carbon brushes
 
@@ -157,27 +182,40 @@ While the machine was open, I checked the motor brushes. They were worn to
 about 8–12 mm, from about 27–30 mm when new. Not dead yet, but on the way.
 Replacements cost about €9 a pair.
 
-**TODO: were the brushes replaced?**
+![One of the motor's carbon brush holders](/images/miele-brushes.jpg)
 
-If you replace them: after refitting the brush module, push each brush
+I've ordered new ones but haven't fitted them yet. The machine runs fine on
+the old ones for now.
+
+When you replace them: after refitting the brush module, push each brush
 forward with a small screwdriver to release it from its holding clip.
 Otherwise it never touches the commutator.
 
-## About the wiring diagram
-
-These machines have a wiring diagram folded up inside. It was invaluable,
-but it's marked "copyright reserved" and not to be passed on, so it isn't
-reproduced here.
-
 ## Lessons learned
 
-- The LED code said "motor", but the motor was fine. **Measure before you
-  order parts.**
-- A relay that clicks can still have welded contacts. Test each contact
-  pair, with and without coil power.
-- Don't trust pin numbers printed on the board. Identify windings by
-  measuring every pair.
-- A blown fuse is a symptom. Find out what blew it before you fit a new one.
+- **The error code tells you what the controller can't see, not what
+  broke.** "No drum movement" just means no pulses from the tacho. The
+  fuse, the relay, the thyristors, the motor, the brushes, the belt and the
+  tacho itself are all on that path. Here, the motor the code pointed at
+  was the one part that was fine.
+- **A relay that clicks can still be broken.** The coil and armature were
+  fine; the contacts were welded. Check every contact path with the
+  continuity tester, once with the coil unpowered and once with it
+  powered, and compare against the datasheet's contact arrangement.
+- **A blown fuse is a symptom.** Before fitting a new one, look for what
+  will blow it again: shorted thyristors, a shorted motor winding, or a
+  welded relay that puts the supply across the motor. Otherwise you're
+  just buying fuses.
+- **Measure from the board side of the harness.** Measuring the motor at
+  the board connector also tests the wiring between the board and the
+  motor, which shakes and gets wet for 26 years.
+- **Don't trust the pin numbers.** The numbering on the board ran the
+  opposite way to the diagram. Measure every pair of pins and identify the
+  windings by their resistance: the centre-tapped field, the armature
+  through the brushes, the high-resistance tacho.
+- **Relay contacts wear out.** The reversing relay switches an inductive
+  motor load thousands of times a year. After 26 years, welded contacts
+  are wear, not bad luck, so buy spares and expect to fit one again.
 
 ## Links
 
@@ -186,3 +224,8 @@ reproduced here.
 - electronicwerkstatt.de: [W853 motor resistances](https://forum.electronicwerkstatt.de/phpBB/Ersatzteile_Reparatur_Waschmaschine/wama_miele_spuelen_led_blinkt_w853_spuelen_led_blinkt-t96599f55_bs0.html)
 - RS: [relay 680-3830](https://dk.rs-online.com/web/p/effektrelaeer/6803830)
   and [fuse 284-5423](https://dk.rs-online.com/web/p/ikke-tilbagestilbare-sikringer/2845423)
+
+<figure class="wp-block-video">
+  <video autoplay loop muted playsinline src="/images/miele-drum-spin.mp4"></video>
+  <figcaption>The drum turning again.</figcaption>
+</figure>
