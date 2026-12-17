@@ -177,6 +177,16 @@ for source in (ROOT / 'content').rglob('*.html'):
     if front.get('wordpress_id') and front.get('wordpress_status') != 'publish':
         errors.add(f'Non-published WordPress record in content: {source.relative_to(ROOT)}')
 
+# Every URL the site served before the multilingual change must still resolve,
+# either as a page or as an alias redirect. Term URLs now come from titles, so
+# this is the check that catches a title edit silently dropping a URL.
+for line in (ROOT / 'migration/old-urls.txt').read_text().splitlines():
+    if not line.strip() or line.startswith('#'):
+        continue
+    path = unquote(line.strip()).strip('/')
+    if not ((PUBLIC / path / 'index.html').is_file() or (PUBLIC / path).is_file()):
+        errors.add(f'Old URL no longer resolves: /{path}/')
+
 # The sponsor index is a new published section; do not mistake it for an old WP record.
 published_urls.add('/sponsorer/')
 for page in report['pages']:
