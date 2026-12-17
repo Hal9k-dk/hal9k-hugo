@@ -1,1 +1,1 @@
-{"title": "pølseautomat"}
+{"title": "pølseautomat", "aliases": ["/tag/polseautomat/"]}

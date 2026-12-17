@@ -1,1 +1,1 @@
-{"title": "Åbenthus"}
+{"title": "Åbenthus", "aliases": ["/tag/abenthus/"]}

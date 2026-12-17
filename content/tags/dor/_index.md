@@ -1,1 +1,1 @@
-{"title": "dør"}
+{"title": "dør", "aliases": ["/tag/dor/"]}

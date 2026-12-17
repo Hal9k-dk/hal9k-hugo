@@ -1,1 +1,1 @@
-{"title": "Udvalgte posts"}
+{"title": "Udvalgte posts", "aliases": ["/category/featured/"]}

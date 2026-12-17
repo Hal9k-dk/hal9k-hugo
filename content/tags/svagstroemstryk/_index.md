@@ -1,1 +1,1 @@
-{"title": "svagstrømstryk"}
+{"title": "svagstrømstryk", "aliases": ["/tag/svagstroemstryk/"]}

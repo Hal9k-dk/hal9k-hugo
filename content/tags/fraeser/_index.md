@@ -1,1 +1,1 @@
-{"title": "fræser"}
+{"title": "fræser", "aliases": ["/tag/fraeser/"]}

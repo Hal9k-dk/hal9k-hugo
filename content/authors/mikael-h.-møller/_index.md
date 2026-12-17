@@ -1,1 +1,1 @@
-{"title": "Mikael H. Møller"}
+{"title": "Mikael H. Møller", "aliases": ["/author/mikael-h-moller/"]}

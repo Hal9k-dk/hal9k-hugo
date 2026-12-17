@@ -1,1 +1,1 @@
-{"title": "værktøjstavle"}
+{"title": "værktøjstavle", "aliases": ["/tag/vaerktojstavle/"]}
