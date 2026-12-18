@@ -1,0 +1,36 @@
+{{- /* WordPress bodies hard-code root-relative page links; resolve those per language without changing asset paths. */ -}}
+{{- /* shortcut: plain string matching assumes WordPress link style (double quotes, trailing slash). A new article linking href="/slug" without the slash is not rewritten. */ -}}
+{{- $content := .Content -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- /* The home page is not a RegularPage, so rewrite href="/" on its own before the route loop. */ -}}
+{{- $home := .Site.Home.RelPermalink -}}
+{{- if ne $home "/" -}}
+  {{- $content = replace $content `href="/"` (printf `href="%s"` $home) -}}
+  {{- $content = replace $content `href='/'` (printf `href='%s'` $home) -}}
+  {{- $content = replace $content `href="/#` (printf `href="%s#` $home) -}}
+  {{- $content = replace $content `href='/#` (printf `href='%s#` $home) -}}
+  {{- $content = replace $content `href="/?` (printf `href="%s?` $home) -}}
+  {{- $content = replace $content `href='/?` (printf `href='%s?` $home) -}}
+{{- end -}}
+{{- $routes := dict -}}
+{{- range .Site.RegularPages -}}
+  {{- $source := replaceRE "^/(da|en)/" "/" .RelPermalink -}}
+  {{- $routes = merge $routes (dict $source .RelPermalink) -}}
+{{- end -}}
+{{- if eq $lang "en" -}}
+  {{- $da := .Site -}}
+  {{- range hugo.Sites -}}
+    {{- if eq .Language.Lang "da" -}}{{- $da = . -}}{{- end -}}
+  {{- end -}}
+  {{- range $da.RegularPages -}}
+    {{- $source := replaceRE "^/(da|en)/" "/" .RelPermalink -}}
+    {{- if not (index $routes $source) -}}
+      {{- $routes = merge $routes (dict $source .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $source, $target := $routes -}}
+  {{- $content = replace $content (printf `href="%s` $source) (printf `href="%s` $target) -}}
+  {{- $content = replace $content (printf `href='%s` $source) (printf `href='%s` $target) -}}
+{{- end -}}
+{{- return $content -}}

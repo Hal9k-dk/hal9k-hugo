@@ -1,0 +1,125 @@
+[skipToContent]
+other = 'Spring til indhold'
+[mainMenu]
+other = 'Hovedmenu'
+[langSwitch]
+other = 'English'
+[langSwitchTitle]
+other = 'Skift til engelsk'
+[homeAria]
+other = 'Hal9k forside'
+[footerHistory]
+other = 'Historie'
+[footerBoard]
+other = 'Bestyrelsen'
+[footerBylaws]
+other = 'Vedtægter'
+[footerSponsors]
+other = 'Sponsorer'
+[footerFaq]
+other = 'Ofte stillede spørgsmål'
+[footerContact]
+other = 'Kontakt'
+[footerPrivacy]
+other = 'Databeskyttelse'
+[darkTheme]
+other = 'Mørkt tema'
+[switchToDarkTheme]
+other = 'Skift til mørkt tema'
+[switchToLightTheme]
+other = 'Skift til lyst tema'
+[allArticles]
+other = 'Alle artikler'
+[allPages]
+other = 'Alle sider'
+[readMore]
+other = 'Læs mere →'
+[newer]
+other = '← Nyere'
+[older]
+other = 'Ældre →'
+[pageXofY]
+other = 'Side {{ .PageNumber }} af {{ .TotalPages }}'
+[pageNumbering]
+other = 'Sidetal'
+[commentsFromOldSite]
+other = 'Kommentarer fra den tidligere hjemmeside'
+[moreArticles]
+other = 'Flere artikler'
+[notFoundTitle]
+other = '404 · IKKE FUNDET'
+[notFoundText]
+other = 'Her er der ikke noget.'
+[notFoundBody1]
+other = 'Siden kan være flyttet. Find det, du leder efter, i'
+[notFoundBody2]
+other = ' eller oversigten over '
+[notFoundArticles]
+other = 'artikelarkivet'
+[notFoundPages]
+other = 'alle sider'
+[notFoundHome]
+other = 'Til forsiden'
+[searchLabel]
+other = 'Søg i artiklerne'
+[searchPlaceholder]
+other = 'Søg efter et projekt, emne eller en idé…'
+[heroEyebrow]
+other = 'ET STED FOR NYSGERRIGE MENNESKER'
+[heroHeading1]
+other = 'Byg noget.'
+[heroHeading2]
+other = 'Lær noget.'
+[heroHeading3]
+other = 'Gør det sammen.'
+[heroIntro]
+other = 'Hal9k er Aalborgs hackerspace. Vi mødes om teknik, elektronik, mekanik og software - og alt det, vi endnu ikke ved, hvordan man laver.'
+[heroCtaVisit]
+other = 'Kig forbi en torsdag'
+[heroCtaAbout]
+other = 'Hvad er Hal9k?'
+[terminalOpenSpace]
+other = 'open_space'
+[terminalTopics]
+other = '''  ELEKTRONIK
+  SOFTWARE
+  MEKANIK
+  GODE IDÉER'''
+[terminalWelcome]
+other = 'alle er velkomne'
+[terminalOpenHours]
+other = 'Torsdag fra kl. <strong>19.00</strong>'
+[terminalAddress]
+other = 'Sofiendalsvej 80 · Aalborg SV'
+[projectsEyebrow]
+other = 'FRA VÆRKSTEDET'
+[projectsHeading]
+other = 'Projekter & fortællinger'
+[allArticlesLink]
+other = 'Alle artikler →'
+[archiveEyebrow]
+other = 'HAL9K · ARKIV'
+[footerAboutHeading]
+other = 'Om Hal9k'
+[footerAboutText]
+other = 'HAL9K er en forening for alle, der kan lide at bygge, pille og eksperimentere med teknik. Åbent hver torsdag fra kl. 19.00.'
+[footerForeningenHeading]
+other = 'Foreningen'
+[footerFindHeading]
+other = 'Find rundt'
+[footerAddressLabel]
+other = 'Adresse'
+[footerOpenHours]
+other = 'Åbent torsdag fra kl. 19.00 →'
+[footerCvr]
+other = 'CVR: 33444524'
+[searchOneResult]
+other = '1 artikel fundet'
+[searchNPlural]
+other = 'artikler fundet'
+[searchShowingFirstPrefix]
+other = 'viser de første'
+[searchError]
+other = 'Søgning kunne ikke indlæses. Prøv igen.'
+[rssDanish]
+other = 'RSS'

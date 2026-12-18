@@ -1,1 +1,1 @@
-{"title": "Projekter", "url": "/category/projekter/"}
+{"title": "Projekter"}

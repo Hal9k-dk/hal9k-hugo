@@ -1,1 +1,1 @@
-{"title": "Hackerspace forbedringer", "url": "/category/hackerspace-forbedringer/"}
+{"title": "Hackerspace forbedringer"}

@@ -1,6 +1,8 @@
 baseURL = 'https://hal9k.dk/'
-locale = 'da-DK'
 defaultContentLanguage = 'da'
+defaultContentLanguageInSubdir = false
+disableDefaultSiteRedirect = true
+disableKinds = ['sitemap']
 title = 'Hal9k'
 timeZone = 'Europe/Copenhagen'
 enableRobotsTXT = true
@@ -22,14 +24,71 @@ summaryLength = 35
   tag = 'tags'
   author = 'authors'
 
-[permalinks.taxonomy]
-  categories = '/category/'
-  tags = '/tag/'
-  authors = '/author/'
-[permalinks.term]
-  categories = '/category/:slug/'
-  tags = '/tag/:slug/'
-  authors = '/author/:slug/'
+[[permalinks]]
+  pattern = '/category/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/categories'
+[[permalinks]]
+  pattern = '/category/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/categories/**'
+[[permalinks]]
+  pattern = '/tag/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/tags'
+[[permalinks]]
+  pattern = '/tag/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/tags/**'
+[[permalinks]]
+  pattern = '/author/'
+  [permalinks.target]
+    kind = 'taxonomy'
+    path = '/authors'
+[[permalinks]]
+  pattern = '/author/:slug/'
+  [permalinks.target]
+    kind = 'term'
+    path = '/authors/**'
+[[permalinks]]
+  pattern = '/sider/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/pages'
+[[permalinks]]
+  pattern = '/artikler/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/posts'
+[[permalinks]]
+  pattern = '/sponsorer/'
+  [permalinks.target]
+    kind = 'section'
+    path = '/sponsors'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/pages/**'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/posts/**'
+[[permalinks]]
+  pattern = '/sponsorat/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/sponsors/**'
+[[permalinks]]
+  pattern = '/:slug/'
+  [permalinks.target]
+    kind = 'page'
+    path = '/legacy/**'
 
 # Old WordPress ?p= IDs → URLs, kept out of the search index so redirects stay small.
 [outputFormats.WordPressIDs]
@@ -38,30 +97,73 @@ summaryLength = 35
   isPlainText = true
   notAlternative = true
 
+[outputFormats.Combined]
+  mediaType = 'application/xml'
+  baseName = 'sitemap'
+  isPlainText = true
+  notAlternative = true
+  root = true
+
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'WordPressIDs']
+  home = ['HTML']
+  page = ['HTML']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
 
 [params]
-  description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
   logo = '/images/hal9k-logo.svg'
 
-[[menus.main]]
+[languages]
+[languages.da]
+  locale = 'da-DK'
+  label = 'Dansk'
+  weight = 1
+  [languages.da.params]
+    description = 'Hackerspace i Aalborg. Et fællesskab for kreativ brug af teknik, elektronik, mekanik og software.'
+[[languages.da.menus.main]]
   name = 'Kig forbi'
   url = '/find-os/'
   weight = 20
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Om Hal9k'
   url = '/hal9k/'
   weight = 30
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Wiki ↗'
   url = 'https://wiki.hal9k.dk/'
   weight = 40
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'T-shirts'
   url = '/t-shirts/'
   weight = 45
-[[menus.main]]
+[[languages.da.menus.main]]
   name = 'Bliv medlem'
   url = '/bliv-medlem/'
+  weight = 50
+[languages.en]
+  locale = 'en-US'
+  label = 'English'
+  weight = 2
+  [languages.en.params]
+    description = 'Hackerspace in Aalborg, Denmark. A community for the creative use of technology, electronics, mechanics and software.'
+[[languages.en.menus.main]]
+  name = 'Visit us'
+  url = '/en/find-os/'
+  weight = 20
+[[languages.en.menus.main]]
+  name = 'About Hal9k'
+  url = '/en/hal9k/'
+  weight = 30
+[[languages.en.menus.main]]
+  name = 'Wiki ↗'
+  url = 'https://wiki.hal9k.dk/'
+  weight = 40
+[[languages.en.menus.main]]
+  name = 'T-shirts'
+  url = '/en/t-shirts/'
+  weight = 45
+[[languages.en.menus.main]]
+  name = 'Become a member'
+  url = '/en/bliv-medlem/'
   weight = 50

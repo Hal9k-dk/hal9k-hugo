@@ -1,4 +1,7 @@
 ---
 title: Artikler
-url: /artikler/
+cascade:
+  sites:
+    matrix:
+      languages: [da, en]
 ---

@@ -37,14 +37,14 @@ Deploy **only `public/`**. The fileserver needs directory indexes (`/slug/` → 
 - `layouts/`, `static/css/site.css`, `static/js/site.js`: the local, responsive theme; no theme submodule.
 - `migration/unpublished/`: 26 draft/private/pending records, outside Hugo's content tree and never deployed.
 
-Imported articles are **HTML with JSON front matter**. This is Hugo's native content format: edit the title/date/URL at the top and the HTML below it. Preserving HTML avoids losing tables, code, captions and embedded project layouts. Keep `url` unchanged to preserve incoming links. Plain Markdown is supported for new articles:
+Imported articles are **HTML with JSON front matter**. This is Hugo's native content format: edit the title/date/URL at the top and the HTML below it. Preserving HTML avoids losing tables, code, captions and embedded project layouts. The URL comes from `slug` through the `[[permalinks]]` table in `hugo.toml`; an explicit `url` still overrides it, so keep `slug` unchanged to preserve incoming links. Plain Markdown is supported for new articles:
 
 ```md
 ---
 title: "Mit nye projekt"
 date: 2026-10-22T19:00:00+02:00
 type: posts
-url: /mit-nye-projekt/
+slug: mit-nye-projekt
 authors: ["Dit navn"]
 categories: ["Projekter"]
 tags: ["Arduino"]

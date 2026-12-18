@@ -1,1 +1,1 @@
-{"title": "openhab", "url": "/tag/openhab/"}
+{"title": "openhab"}

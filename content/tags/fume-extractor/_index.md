@@ -1,1 +1,1 @@
-{"title": "Fume extractor", "url": "/tag/fume-extractor/"}
+{"title": "Fume extractor"}

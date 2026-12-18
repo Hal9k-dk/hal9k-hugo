@@ -1,4 +1,7 @@
 ---
 title: Sponsorer
-url: /sponsorer/
+cascade:
+  sites:
+    matrix:
+      languages: [da, en]
 ---

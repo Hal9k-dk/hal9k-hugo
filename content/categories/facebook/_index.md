@@ -1,1 +1,1 @@
-{"title": "Facebook", "url": "/category/facebook/"}
+{"title": "Facebook"}

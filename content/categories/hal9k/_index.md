@@ -1,1 +1,1 @@
-{"title": "HAL9k", "url": "/category/hal9k/"}
+{"title": "HAL9k"}

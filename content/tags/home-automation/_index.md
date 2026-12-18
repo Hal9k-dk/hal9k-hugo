@@ -1,1 +1,1 @@
-{"title": "home automation", "url": "/tag/home-automation/"}
+{"title": "home automation"}

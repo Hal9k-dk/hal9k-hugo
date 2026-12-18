@@ -1,1 +1,1 @@
-{"title": "Sysadmin'ing", "url": "/tag/sysadmining/"}
+{"title": "Sysadmin'ing"}

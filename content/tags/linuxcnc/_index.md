@@ -1,1 +1,1 @@
-{"title": "LinuxCNC", "url": "/tag/linuxcnc/"}
+{"title": "LinuxCNC"}

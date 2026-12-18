@@ -1,1 +1,1 @@
-{"title": "api", "url": "/tag/api/"}
+{"title": "api"}

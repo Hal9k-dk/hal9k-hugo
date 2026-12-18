@@ -1,1 +1,1 @@
-{"title": "News", "url": "/category/news/"}
+{"title": "News"}

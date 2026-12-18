@@ -1,1 +1,1 @@
-{"title": "Battlemesh", "url": "/tag/battlemesh/"}
+{"title": "Battlemesh"}
